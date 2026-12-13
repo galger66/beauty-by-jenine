@@ -1,0 +1,24 @@
+{
+  "name": "Beauty by Jenine",
+  "short_name": "BeautyJen",
+  "description": "Skincare tips, products, and appointment booking with Beauty by Jenine.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f5",
+  "theme_color": "#d4a5a5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

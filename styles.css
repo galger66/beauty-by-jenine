@@ -1,0 +1,199 @@
+/* Beauty by Jenine — soft, elegant, mobile-first styles */
+:root {
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --text: #3d342f;
+  --text-soft: #6b5e57;
+  --accent: #d4a5a5;
+  --accent-dark: #b87c7c;
+  --border: #eadfdb;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(61, 52, 47, 0.06);
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Lato", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.container { width: min(100% - 2rem, 720px); margin-inline: auto; }
+.page { padding-block: 2rem 4rem; }
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.main-nav {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.main-nav.open { display: flex; }
+.main-nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  padding: 0.4rem 0;
+}
+.main-nav a:hover, .main-nav a:focus { color: var(--accent-dark); }
+
+@media (min-width: 720px) {
+  .nav-toggle { display: none; }
+  .main-nav {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    padding: 0;
+    border: none;
+    gap: 1.5rem;
+  }
+}
+
+.hero {
+  padding: 4rem 0 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+.lead { font-size: 1.15rem; color: var(--text-soft); margin-bottom: 1.5rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn.large { padding: 1rem 2rem; font-size: 1.1rem; margin: 1.5rem 0; }
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card {
+  background: var(--surface);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--border);
+}
+.card h3 { margin: 0 0 0.4rem; font-family: var(--font-serif); }
+
+.tip-card, .product-card {
+  background: var(--surface);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.product-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 600px) { .product-grid { grid-template-columns: 1fr 1fr; } }
+
+.sample-label, .disclaimer, .config-note {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin-top: 0.75rem;
+}
+.disclaimer { background: #fff8f5; padding: 0.75rem 1rem; border-radius: 8px; border-left: 3px solid var(--accent); }
+
+.question-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 480px;
+}
+.question-form label { font-weight: 700; margin-top: 0.5rem; }
+.question-form input, .question-form textarea {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--surface);
+}
+.question-form input:focus, .question-form textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+.hp { position: absolute; left: -9999px; }
+
+.success-message {
+  background: #f0f7f0;
+  border: 1px solid #c8e0c8;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-top: 1rem;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+/* iPhone safe areas & large tap targets */
+@supports (padding: max(0px)) {
+  .site-header { padding-top: env(safe-area-inset-top); }
+  footer { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+.btn, .nav-toggle, .main-nav a { min-height: 44px; display: inline-flex; align-items: center; }
